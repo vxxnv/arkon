@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "Work": {
+      "title": "Work",
+      "description": "A completed construction project",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "vkLink": { "type": "string" },
+        "yandexLink": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "location", "description", "price"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A service offered by the company",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "icon": { "type": "string" }
+      },
+      "required": ["title", "description"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A customer review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "text": { "type": "string" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "text"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "A feedback form submission",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "comment": { "type": "string" },
+        "consent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["firstName", "lastName", "phone", "consent"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A registered user or admin",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "user"] },
+        "displayName": { "type": "string" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product for sale in the supply section",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "unit": { "type": "string", "enum": ["шт", "кг", "т", "м2", "м3"] },
+        "amount": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "price", "unit", "amount"]
+    }
+  },
+  "firestore": {
+    "/works/{workId}": { "schema": "Work", "description": "Collection of completed projects" },
+    "/services/{serviceId}": { "schema": "Service", "description": "Collection of services" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Collection of customer reviews" },
+    "/feedback/{feedbackId}": { "schema": "Feedback", "description": "Collection of feedback submissions" },
+    "/users/{userId}": { "schema": "User", "description": "Collection of user profiles" },
+    "/products/{productId}": { "schema": "Product", "description": "Collection of products for sale" }
+  }
+}
